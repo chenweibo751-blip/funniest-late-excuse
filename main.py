@@ -50,6 +50,9 @@ def main() -> int:
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(line)
     os.chmod(path, 0o644)
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        if f.read() != line:
+            raise SystemExit("written entry does not round-trip byte-exactly")
     print(f"wrote {len(line)} characters to {path}")
     return 0
 
